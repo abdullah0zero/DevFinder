@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevFinder | Profile</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f2f4f8;
+      color: #333;
+    }
+
+    .navbar {
+      background-color: #1e293b;
+      padding: 1rem 0;
+      color: #fff;
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .profile-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      align-items: center;
+    }
+
+    .profile-card img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #38bdf8;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .profile-info h2 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #1e293b;
+    }
+
+    .profile-info p {
+      margin: 0.4rem 0;
+      color: #475569;
+    }
+
+    .profile-info a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .repos-section {
+      margin-top: 3rem;
+    }
+
+    .repos-section h2 {
+      color: #0f172a;
+      margin-bottom: 1.2rem;
+    }
+
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .repo {
+      background-color: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .repo:hover {
+      transform: translateY(-4px);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    #theme-toggle {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .navbar .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">DevFinder</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Profile Card -->
+    <section id="profile-details" class="profile-card">
+      <!-- Profile content will be injected by JS -->
+    </section>
+
+    <!-- Repositories -->
+    <section class="repos-section">
+      <h2>Repositories</h2>
+      <div id="repos-list" class="repos-grid">
+        <!-- Repos will be injected here -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 DevFinder. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript Files -->
+  <script src="js/theme.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

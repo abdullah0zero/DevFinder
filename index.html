@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <base href="/DevFinder/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevFinder | Discover GitHub Developers</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container flex">
+      <a href="index.html" class="logo">DevFinder</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-section">
+      <div class="container hero-content">
+        <h1>Find the Best <span class="highlight">GitHub Developers</span> Instantly</h1>
+        <p>Search and explore detailed profiles, projects, and contributions to boost your hiring process.</p>
+        <form id="search-form" class="search-form">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Enter GitHub username..."
+            aria-label="GitHub username"
+            required
+            autocomplete="off"
+          />
+          <button type="submit" aria-label="Search Developer">Search</button>
+        </form>
+        <p id="error-message" class="error-message"></p>
+      </div>
+      <div class="hero-illustrations">
+        <img
+          src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=300&q=80"
+          alt="Developer workspace"
+          class="hero-illust"
+          loading="lazy"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=300&q=80"
+          alt="Coding screen"
+          class="hero-illust"
+          loading="lazy"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=300&q=80"
+          alt="Team collaboration"
+          class="hero-illust"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <section class="features-section container">
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" alt="Search Icon" />
+        <h3>Powerful Search</h3>
+        <p>Find any developer on GitHub with real-time search and fast results.</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Profile Icon" />
+        <h3>Detailed Profiles</h3>
+        <p>View comprehensive developer profiles with repositories and stats.</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2306/2306154.png" alt="Responsive Design Icon" />
+        <h3>Responsive Design</h3>
+        <p>Enjoy smooth experience on all devices, desktops and mobiles alike.</p>
+      </div>
+    </section>
+
+    <section class="example-section container">
+      <h2>Explore Popular Developers</h2>
+      <div class="popular-developers">
+        <a href="profile.html?username=torvalds" class="dev-card">
+          <img src="https://avatars.githubusercontent.com/u/1024025?v=4" alt="Linus Torvalds" />
+          <h4>Linus Torvalds</h4>
+          <p>Linux Creator</p>
+        </a>
+        <a href="profile.html?username=gaearon" class="dev-card">
+          <img src="https://avatars.githubusercontent.com/u/810438?v=4" alt="Dan Abramov" />
+          <h4>Dan Abramov</h4>
+          <p>React Developer</p>
+        </a>
+        <a href="profile.html?username=yyx990803" class="dev-card">
+          <img src="https://avatars.githubusercontent.com/u/499550?v=4" alt="Evan You" />
+          <h4>Evan You</h4>
+          <p>Vue.js Creator</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container flex-center">
+      <p>© 2025 DevFinder. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script>
+    const form = document.getElementById('search-form');
+    const input = document.getElementById('search-input');
+    const errorMessage = document.getElementById('error-message');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = input.value.trim();
+      errorMessage.textContent = '';
+
+      if (!username) {
+        errorMessage.textContent = 'Please enter a GitHub username.';
+        return;
+      }
+
+      window.location.href = `profile.html?username=${encodeURIComponent(username)}`;
+    });
+  </script>
+
+  <!-- Profile Page -->
+<div class="profile-container">
+  <div class="profile-card">
+    <img src="https://via.placeholder.com/150" alt="User Avatar" class="profile-avatar" />
+    <h2 class="profile-name">John Doe</h2>
+    <p class="profile-bio">Fullstack Developer & Open Source Enthusiast</p>
+
+    <div class="profile-stats">
+      <div>
+        <strong>Repos</strong>
+        <span>42</span>
+      </div>
+      <div>
+        <strong>Followers</strong>
+        <span>1.2k</span>
+      </div>
+      <div>
+        <strong>Following</strong>
+        <span>180</span>
+      </div>
+    </div>
+
+    <div class="profile-buttons">
+      <button class="btn btn-primary">Follow</button>
+      <button class="btn btn-secondary">Message</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
